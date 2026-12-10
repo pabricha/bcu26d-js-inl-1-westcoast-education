@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kursdetaljer | Westcoast Education</title>
+  <meta name="description" content="Kursnummer, längd, format, startdatum och pris för en kurs hos Westcoast Education.">
+  <meta name="theme-color" content="#5624d0">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:site_name" content="Westcoast Education">
+  <meta property="og:title" content="Kursdetaljer | Westcoast Education">
+  <meta property="og:description" content="Kursnummer, längd, format, startdatum och pris för en kurs hos Westcoast Education.">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Hoppa till innehållet</a>
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo"><img class="logo-mark" src="assets/images/logo.svg" alt="" width="36" height="36">Westcoast Education</a>
+      <nav aria-label="Huvudmeny">
+        <ul class="nav-list">
+          <li><a href="index.html" class="nav-link">Kurser</a></li>
+          <li><a href="admin.html" class="nav-link">Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container">
+    <a href="index.html" class="back-link">← Tillbaka till kurser</a>
+    <article class="details" id="course-details">
+      <img class="details-image" id="course-image" src="assets/images/courses/no-image.webp" alt="" width="1200" height="675">
+      <div>
+        <h1 id="course-title">Kursdetaljer</h1>
+        <dl class="fact-list">
+          <div class="fact-row"><dt>Kursnummer</dt><dd id="course-number"></dd></div>
+          <div class="fact-row"><dt>Antal dagar</dt><dd id="course-days"></dd></div>
+          <div class="fact-row"><dt>Finns som</dt><dd id="course-format"></dd></div>
+          <div class="fact-row"><dt>Startdatum</dt><dd id="course-start-date"></dd></div>
+          <div class="fact-row"><dt>Pris</dt><dd id="course-cost"></dd></div>
+        </dl>
+        <form class="form" id="format-form">
+          <fieldset>
+            <legend>Välj hur du vill gå kursen</legend>
+            <label class="choice"><input type="radio" name="format" value="klassrum" id="format-classroom" checked> Klassrum</label>
+            <label class="choice"><input type="radio" name="format" value="distans" id="format-distance"> Distans</label>
+          </fieldset>
+          <button type="submit" class="btn">Boka kursen</button>
+        </form>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer">
+    <p>© 2026 Westcoast Education. Proof of concept, skolprojekt.</p>
+  </footer>
+</body>
+</html>

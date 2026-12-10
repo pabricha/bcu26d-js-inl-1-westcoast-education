@@ -1,0 +1,34 @@
+# Westcoast Education
+
+Proof of concept för Westcoast Educations kurswebb: startsida med aktuella och
+populära kurser, detaljsida, bokning med fejkad inloggning och ett enkelt
+administrationsverktyg. Inlämningsuppgift 1 i kursen JavaScript (BCU26D).
+
+## Sidor
+
+| Sida | Innehåll |
+| --- | --- |
+| `index.html` | Populära och alla aktuella kurser |
+| `course-details.html?courseId=1` | Detaljer för en kurs, val av klassrum eller distans |
+| `booking.html?courseId=1&format=distans` | Inloggning (fejkad) och bokningsformulär |
+| `admin.html` | Lägg till kurs, bokningar per kurs |
+| `404.html` | Sidan finns inte |
+
+## Kom igång
+
+Öppna mappen i en editor och starta `index.html` med Live Server
+(eller en annan lokal webbserver). Inget byggsteg behövs.
+
+## Teknik och standarder
+
+- Semantisk HTML, vanlig CSS och vanilla JavaScript, inga ramverk
+- Responsiv layout med CSS Grid och Flexbox
+- Färger med kontrast enligt WCAG 2.2 nivå AA, synligt fokus, skip-länk
+- Namngivning: kebab-case för filer, mappar, klasser och id, camelCase i JavaScript
+- Commits enligt Conventional Commits, formatering med EditorConfig och Prettier
+
+## AI-användning
+
+Enligt lärarens regler är HTML, CSS, bilder och projektinställningar gjorda med
+stöd av AI (Claude från Anthropic). Kursbilderna är AI-genererade.
+All JavaScript skriver jag själv för hand.

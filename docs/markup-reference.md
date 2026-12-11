@@ -1,6 +1,6 @@
 # Markup reference
 
-HTML som JavaScript ska skapa eller fylla i, så att det matchar `css/style.css`
+HTML som JavaScript ska skapa eller fylla i, så att det matchar `assets/style.css`
 och den godkända mockupen. Bara HTML och klassnamn, ingen JavaScript.
 
 ## Kurskort (index.html, i `#popular-courses` och `#all-courses`)

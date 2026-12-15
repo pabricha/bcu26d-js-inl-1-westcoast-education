@@ -1,7 +1,8 @@
 const allCourses = document.querySelector('#all-courses');
 const popularCourses = document.querySelector('#popular-courses');
 
-for (const course of courses) {
+const createCard = (course) => {
+
     const card = document.createElement('a');
     card.className = 'card';
     card.setAttribute('href', `course-details/course-details.html?courseId=${course.id}`);
@@ -17,7 +18,6 @@ for (const course of courses) {
     cardImage.className = 'card-image';
     cardImage.setAttribute('src', course.imageUrl);
     cardImage.setAttribute('alt', course.title);
-    card.appendChild(cardImage);
 
     const cardInfo = document.createElement('p');
     cardInfo.className = 'card-info';
@@ -26,25 +26,20 @@ for (const course of courses) {
     const cardPrice = document.createElement('p');
     cardPrice.className = 'card-price';
     cardPrice.textContent = `${course.cost} kr`;
-    cardBody.appendChild(cardTitle);
 
+    card.appendChild(cardImage);
+    card.appendChild(cardBody);
+    cardBody.appendChild(cardTitle);
     cardBody.appendChild(cardInfo);
     cardBody.appendChild(cardPrice);
 
-    card.appendChild(cardBody);
+    return card;
+};
 
-    allCourses.appendChild(card);
+for (const course of courses) {
+    allCourses.appendChild(createCard(course));
+
+    if (course.isPopular) {
+        popularCourses.appendChild(createCard(course));
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-// build p.card-price and put it in cardBody after the info line. 
-// Paste the new lines when the page shows the price.

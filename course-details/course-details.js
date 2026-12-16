@@ -28,3 +28,21 @@ if (course.isClassroom && course.isDistance) {
 const courseImage = document.querySelector('#course-image');
 courseImage.setAttribute('src', `../${course.imageUrl}`);
 courseImage.setAttribute('alt', `${course.title}`);
+
+const bookingLinks = document.querySelector('#booking-links');
+
+if (course.isClassroom) {
+    const courseLink = document.createElement('a');
+    courseLink.className = 'btn';
+    courseLink.textContent = 'Boka klassrum';
+    courseLink.setAttribute('href', `../booking/booking.html?courseId=${course.id}&format=klassrum`);
+    bookingLinks.appendChild(courseLink);
+}
+
+if (course.isDistance) {
+    const courseLink = document.createElement('a');
+    courseLink.className = 'btn';
+    courseLink.textContent = 'Boka distans';
+    courseLink.setAttribute('href', `../booking/booking.html?courseId=${course.id}&format=distans`);
+    bookingLinks.appendChild(courseLink);
+}

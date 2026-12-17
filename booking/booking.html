@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="sv">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,20 +13,25 @@
   <meta property="og:title" content="Boka kurs | Westcoast Education">
   <meta property="og:description" content="Logga in eller skapa konto och boka din kurs hos Westcoast Education.">
   <meta property="og:url" content="https://pabricha.github.io/bcu26d-js-inl-1-westcoast-education/booking/booking.html">
-  <meta property="og:image" content="https://pabricha.github.io/bcu26d-js-inl-1-westcoast-education/assets/images/og-image.jpg">
+  <meta property="og:image"
+    content="https://pabricha.github.io/bcu26d-js-inl-1-westcoast-education/assets/images/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Westcoast Education, kursbild för JavaScript grunder">
+  <script src="../data/courses.js" defer></script>
+  <script src="booking.js" defer></script>
   <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32">
   <link rel="icon" href="../assets/images/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
+
 <body>
   <a class="skip-link" href="#main">Hoppa till innehållet</a>
   <header class="site-header">
     <div class="container">
-      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/images/logo.svg" alt="" width="36" height="36">Westcoast Education</a>
+      <a href="../index.html" class="logo"><img class="logo-mark" src="../assets/images/logo.svg" alt="" width="36"
+          height="36">Westcoast Education</a>
       <nav aria-label="Huvudmeny">
         <ul class="nav-list">
           <li><a href="../index.html" class="nav-link">Kurser</a></li>
@@ -48,7 +54,8 @@
           </div>
           <div class="form-row">
             <label for="login-password">Lösenord</label>
-            <input class="input" type="password" id="login-password" name="password" autocomplete="current-password" required>
+            <input class="input" type="password" id="login-password" name="password" autocomplete="current-password"
+              required>
           </div>
           <div class="btn-row">
             <button type="submit" class="btn">Logga in</button>
@@ -66,7 +73,8 @@
           </div>
           <div class="form-row">
             <label for="billing-address">Faktureringsadress</label>
-            <input class="input" type="text" id="billing-address" name="billingAddress" autocomplete="street-address" required>
+            <input class="input" type="text" id="billing-address" name="billingAddress" autocomplete="street-address"
+              required>
           </div>
           <div class="form-row">
             <label for="customer-email">E-post</label>
@@ -89,6 +97,14 @@
       </form>
     </dialog>
 
+    <dialog class="dialog" id="register-dialog" aria-labelledby="register-dialog-heading">
+      <h2 id="register-dialog-heading">Ditt konto är skapat</h2>
+      <p>Fyll i dina uppgifter för att boka.</p>
+      <form method="dialog">
+        <button class="btn">Stäng</button>
+      </form>
+    </dialog>
+
     <dialog class="dialog" id="booking-dialog" aria-labelledby="booking-dialog-heading">
       <h2 id="booking-dialog-heading">Tack för din bokning!</h2>
       <p id="booking-dialog-text"></p>
@@ -101,4 +117,5 @@
     <p>© 2026 Westcoast Education. Proof of concept, skolprojekt.</p>
   </footer>
 </body>
+
 </html>

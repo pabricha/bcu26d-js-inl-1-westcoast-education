@@ -12,13 +12,54 @@ const registerDialog = document.querySelector('#register-dialog');
 const registerButton = document.querySelector('#register-button');
 
 const handleLogin = (e) => {
-  e.preventDefault();
-  loginDialog.showModal();
+    e.preventDefault();
+    loginDialog.showModal();
 };
 
 const handleRegister = () => {
-  registerDialog.showModal();
+    registerDialog.showModal();
 };
 
 loginForm.addEventListener('submit', handleLogin);
 registerButton.addEventListener('click', handleRegister);
+
+const bookingForm = document.querySelector('#booking-form');
+const bookingDialog = document.querySelector('#booking-dialog');
+const customerName = document.querySelector('#customer-name');
+const billingAddress = document.querySelector('#billing-address');
+const customerEmail = document.querySelector('#customer-email');
+const customerPhone = document.querySelector('#customer-phone');
+
+const handleBooking = (e) => {
+    e.preventDefault();
+
+    const booking = {
+        courseId: course.id,
+        format: format,
+        name: customerName.value,
+        billingAddress: billingAddress.value,
+        email: customerEmail.value,
+        phone: customerPhone.value,
+    };
+
+    const savedText = localStorage.getItem('bookings');
+    let bookings;
+
+    if (savedText === null) {
+        bookings = [];
+    } else {
+        bookings = JSON.parse(savedText);
+    }
+
+    bookings.push(booking);
+    localStorage.setItem('bookings', JSON.stringify(bookings));
+
+    customerName.value = '';
+    billingAddress.value = '';
+    customerEmail.value = '';
+    customerPhone.value = '';
+
+    bookingDialog.showModal();
+};
+
+bookingForm.addEventListener('submit', handleBooking);

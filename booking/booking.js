@@ -1,6 +1,6 @@
 const parts = location.search.split('&');
 const id = parts[0].split('=')[1];
-const course = courses.find((course) => course.id === +id);
+const course = courses.find((oneCourse) => oneCourse.id === +id);
 const format = parts[1].split('=')[1];
 
 const bookingSummary = document.querySelector('#booking-summary');
@@ -43,16 +43,16 @@ const handleBooking = (e) => {
     };
 
     const savedText = localStorage.getItem('bookings');
-    let bookings;
+    let allBookings;
 
     if (savedText === null) {
-        bookings = [];
+        allBookings = bookings;
     } else {
-        bookings = JSON.parse(savedText);
+        allBookings = JSON.parse(savedText);
     }
 
-    bookings.push(booking);
-    localStorage.setItem('bookings', JSON.stringify(bookings));
+    allBookings.push(booking);
+    localStorage.setItem('bookings', JSON.stringify(allBookings));
 
     customerName.value = '';
     billingAddress.value = '';

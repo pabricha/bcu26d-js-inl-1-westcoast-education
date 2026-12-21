@@ -56,6 +56,19 @@
             <label for="course-cost">Kostnad (kr)</label>
             <input class="input" type="number" id="course-cost" name="cost" min="0" required>
           </div>
+          <div class="form-row">
+            <label for="course-start-date">Startdatum</label>
+            <input class="input" type="date" id="course-start-date" name="startDate" required>
+          </div>
+          <div class="form-row">
+            <label for="course-format">Format</label>
+            <select class="input" id="course-format" name="format" required>
+              <option value="">Välj format</option>
+              <option value="klassrum">Klassrum</option>
+              <option value="distans">Distans</option>
+              <option value="bada">Båda</option>
+            </select>
+          </div>
           <button type="submit" class="btn">Spara kurs</button>
         </form>
       </section>

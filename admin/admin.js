@@ -6,6 +6,7 @@ const courseCost = document.querySelector('#course-cost');
 const courseStartDate = document.querySelector('#course-start-date');
 const courseFormat = document.querySelector('#course-format');
 const newCourseDialog = document.querySelector('#course-dialog');
+const bookingList = document.querySelector('#booking-list');
 
 const handleAddCourse = (e) => {
     e.preventDefault();
@@ -59,3 +60,38 @@ const handleAddCourse = (e) => {
 };
 
 courseForm.addEventListener('submit', handleAddCourse);
+
+const savedCourses = localStorage.getItem('courses');
+let allCourses;
+
+if (savedCourses === null) {
+    allCourses = courses;
+} else {
+    allCourses = JSON.parse(savedCourses);
+}
+
+const savedBookings = localStorage.getItem('bookings');
+let allBookings;
+
+if (savedBookings === null) {
+    allBookings = bookings;
+} else {
+    allBookings = JSON.parse(savedBookings);
+}
+
+for (const oneCourse of allCourses) {
+    const courseItem = document.createElement('li');
+    const courseHeading = document.createElement('h3');
+
+    courseHeading.textContent = oneCourse.title;
+    courseItem.appendChild(courseHeading);
+    bookingList.appendChild(courseItem);
+
+    const courseBookings = allBookings.filter((oneBooking) => oneBooking.courseId === oneCourse.id);
+
+    if (courseBookings.length === 0) {
+        const noBookings = document.createElement('p');
+        noBookings.textContent = 'Inga bokningar';
+        courseItem.appendChild(noBookings);
+    }
+}   

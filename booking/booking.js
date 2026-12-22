@@ -1,6 +1,7 @@
+const allCourses = readFromStorage('courses', courses);
 const parts = location.search.split('&');
 const id = parts[0].split('=')[1];
-const course = courses.find((oneCourse) => oneCourse.id === +id);
+const course = allCourses.find((oneCourse) => oneCourse.id === +id);
 const format = parts[1].split('=')[1];
 
 const bookingSummary = document.querySelector('#booking-summary');

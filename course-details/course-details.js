@@ -1,5 +1,6 @@
+const allCourses = readFromStorage('courses', courses);
 const id = location.search.split('=')[1];
-const course = courses.find((course) => course.id === +id);
+const course = allCourses.find((course) => course.id === +id);
 
 const courseTitle = document.querySelector('#course-title');
 courseTitle.textContent = course.title;

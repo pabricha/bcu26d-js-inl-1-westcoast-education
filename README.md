@@ -9,9 +9,9 @@ administrationsverktyg. Inlämningsuppgift 1 i kursen JavaScript (BCU26D).
 | Sida | Innehåll |
 | --- | --- |
 | `index.html` | Populära och alla aktuella kurser |
-| `course-details.html?courseId=1` | Detaljer för en kurs, val av klassrum eller distans |
-| `booking.html?courseId=1&format=distans` | Inloggning (fejkad) och bokningsformulär |
-| `admin.html` | Lägg till kurs, bokningar per kurs |
+| `course-details/course-details.html?courseId=1` | Detaljer för en kurs, val av klassrum eller distans |
+| `booking/booking.html?courseId=1&format=distans` | Inloggning (fejkad) och bokningsformulär |
+| `admin/admin.html` | Lägg till kurs, bokningar per kurs |
 | `404.html` | Sidan finns inte |
 
 ## Kom igång
@@ -30,5 +30,8 @@ administrationsverktyg. Inlämningsuppgift 1 i kursen JavaScript (BCU26D).
 ## AI-användning
 
 Enligt lärarens regler är HTML, CSS, bilder och projektinställningar gjorda med
-stöd av AI (Claude från Anthropic). Kursbilderna är AI-genererade.
-All JavaScript skriver jag själv för hand.
+stöd av AI. Kursbilderna är AI-genererade.
+
+Jag har skrivit all JavaScript själv, utifrån det vi har gått igenom på
+lektionerna. AI har varit min handledare och ett stöd i lärandet: förklarat,
+visat exempel, föreslagit enstaka rader och granskat koden.

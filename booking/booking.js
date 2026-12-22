@@ -16,16 +16,16 @@ const loginEmail = document.querySelector('#login-email');
 const loginPassword = document.querySelector('#login-password');
 
 const handleLogin = (e) => {
-    e.preventDefault();
-    loginEmail.value = '';
-    loginPassword.value = '';
-    loginDialog.showModal();
+  e.preventDefault();
+  loginEmail.value = '';
+  loginPassword.value = '';
+  loginDialog.showModal();
 };
 
 const handleRegister = () => {
-    loginEmail.value = '';
-    loginPassword.value = '';
-    registerDialog.showModal();
+  loginEmail.value = '';
+  loginPassword.value = '';
+  registerDialog.showModal();
 };
 
 loginForm.addEventListener('submit', handleLogin);
@@ -39,26 +39,26 @@ const customerEmail = document.querySelector('#customer-email');
 const customerPhone = document.querySelector('#customer-phone');
 
 const handleBooking = (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    const booking = {
-        courseId: course.id,
-        format: format,
-        name: customerName.value,
-        billingAddress: billingAddress.value,
-        email: customerEmail.value,
-        phone: customerPhone.value,
-    };
+  const booking = {
+    courseId: course.id,
+    format: format,
+    name: customerName.value,
+    billingAddress: billingAddress.value,
+    email: customerEmail.value,
+    phone: customerPhone.value,
+  };
 
-    allBookings.push(booking);
-    localStorage.setItem('aria-bookings', JSON.stringify(allBookings));
+  allBookings.push(booking);
+  localStorage.setItem('aria-bookings', JSON.stringify(allBookings));
 
-    customerName.value = '';
-    billingAddress.value = '';
-    customerEmail.value = '';
-    customerPhone.value = '';
+  customerName.value = '';
+  billingAddress.value = '';
+  customerEmail.value = '';
+  customerPhone.value = '';
 
-    bookingDialog.showModal();
+  bookingDialog.showModal();
 };
 
 bookingForm.addEventListener('submit', handleBooking);

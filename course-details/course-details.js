@@ -19,32 +19,35 @@ courseStartDate.textContent = course.startDate;
 
 const courseFormat = document.querySelector('#course-format');
 if (course.isClassroom && course.isDistance) {
-    courseFormat.textContent = 'Klassrum och distans';
+  courseFormat.textContent = 'Klassrum och distans';
 } else if (course.isClassroom) {
-    courseFormat.textContent = 'Klassrum';
+  courseFormat.textContent = 'Klassrum';
 } else {
-    courseFormat.textContent = 'Distans';
+  courseFormat.textContent = 'Distans';
 }
 
 const courseImage = document.querySelector('#course-image');
 courseImage.setAttribute('src', `../${course.imageUrl}`);
-courseImage.setAttribute('alt', `${course.title}`);
+courseImage.setAttribute('alt', course.title);
 
 const bookingLinks = document.querySelector('#booking-links');
 
 const createBookingLink = (text, format) => {
-    const courseLink = document.createElement('a');
-    courseLink.className = 'btn';
-    courseLink.textContent = text;
-    courseLink.setAttribute('href', `../booking/booking.html?courseId=${course.id}&format=${format}`);
+  const courseLink = document.createElement('a');
+  courseLink.className = 'btn';
+  courseLink.textContent = text;
+  courseLink.setAttribute(
+    'href',
+    `../booking/booking.html?courseId=${course.id}&format=${format}`,
+  );
 
-    return courseLink;
+  return courseLink;
 };
 
 if (course.isClassroom) {
-    bookingLinks.appendChild(createBookingLink('Boka klassrum', 'klassrum'));
+  bookingLinks.appendChild(createBookingLink('Boka klassrum', 'klassrum'));
 }
 
 if (course.isDistance) {
-    bookingLinks.appendChild(createBookingLink('Boka distans', 'distans'));
+  bookingLinks.appendChild(createBookingLink('Boka distans', 'distans'));
 }

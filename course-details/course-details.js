@@ -32,18 +32,19 @@ courseImage.setAttribute('alt', `${course.title}`);
 
 const bookingLinks = document.querySelector('#booking-links');
 
-if (course.isClassroom) {
+const createBookingLink = (text, format) => {
     const courseLink = document.createElement('a');
     courseLink.className = 'btn';
-    courseLink.textContent = 'Boka klassrum';
-    courseLink.setAttribute('href', `../booking/booking.html?courseId=${course.id}&format=klassrum`);
-    bookingLinks.appendChild(courseLink);
+    courseLink.textContent = text;
+    courseLink.setAttribute('href', `../booking/booking.html?courseId=${course.id}&format=${format}`);
+
+    return courseLink;
+};
+
+if (course.isClassroom) {
+    bookingLinks.appendChild(createBookingLink('Boka klassrum', 'klassrum'));
 }
 
 if (course.isDistance) {
-    const courseLink = document.createElement('a');
-    courseLink.className = 'btn';
-    courseLink.textContent = 'Boka distans';
-    courseLink.setAttribute('href', `../booking/booking.html?courseId=${course.id}&format=distans`);
-    bookingLinks.appendChild(courseLink);
+    bookingLinks.appendChild(createBookingLink('Boka distans', 'distans'));
 }

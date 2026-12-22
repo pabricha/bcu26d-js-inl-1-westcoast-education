@@ -93,5 +93,15 @@ for (const oneCourse of allCourses) {
         const noBookings = document.createElement('p');
         noBookings.textContent = 'Inga bokningar';
         courseItem.appendChild(noBookings);
+    } else {
+        const nameList = document.createElement('ul');
+
+        for (const oneBooking of courseBookings) {
+            const bookingItem = document.createElement('li');
+            bookingItem.textContent = oneBooking.name;
+            nameList.appendChild(bookingItem);
+        }
+
+        courseItem.appendChild(nameList);
     }
-}   
+}

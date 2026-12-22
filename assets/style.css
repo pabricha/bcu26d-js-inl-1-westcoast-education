@@ -145,18 +145,31 @@ main {
 /* Start page */
 .hero {
   padding: clamp(1.5rem, 5vw, 3.5rem);
-  border-radius: var(--radius);
-  background: var(--color-lilac);
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 88% 15%, rgb(255 255 255 / 0.12) 0 9rem, transparent 9.1rem),
+    radial-gradient(circle at 74% 105%, rgb(255 255 255 / 0.08) 0 12rem, transparent 12.1rem),
+    linear-gradient(120deg, var(--color-primary-dark), var(--color-primary));
+  color: #fff;
 }
 
 .hero-text {
   max-width: 38rem;
 }
 
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.15;
+}
+
 .hero p {
-  margin-top: 0.75rem;
-  color: var(--color-muted);
-  font-size: 1.15rem;
+  margin-block: 1rem 1.75rem;
+  color: var(--color-lilac);
+  font-size: 1.2rem;
+}
+
+.hero :focus-visible {
+  outline-color: #fff;
 }
 
 .section {
@@ -215,31 +228,6 @@ main {
 
 .card-price {
   font-weight: 700;
-}
-
-.badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.badge {
-  padding: 0.15rem 0.6rem;
-  border-radius: 999px;
-  background: var(--color-lilac);
-  color: var(--color-primary-dark);
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.badge-distance {
-  background: var(--color-green-bg);
-  color: var(--color-green);
-}
-
-.badge-popular {
-  background: var(--color-text);
-  color: #fff;
 }
 
 /* Course details */
@@ -325,23 +313,6 @@ legend {
   font-weight: 600;
 }
 
-.choice {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.choice input {
-  width: 1.1rem;
-  height: 1.1rem;
-  accent-color: var(--color-primary);
-}
-
-.choice:has(input:disabled) {
-  color: var(--color-muted);
-  text-decoration: line-through;
-}
-
 .btn {
   display: inline-block;
   justify-self: start;
@@ -367,6 +338,18 @@ legend {
 }
 
 .btn-outline:hover {
+  background: var(--color-lilac);
+  color: var(--color-primary-dark);
+}
+
+.btn-light {
+  border-color: #fff;
+  background: #fff;
+  color: var(--color-primary-dark);
+}
+
+.btn-light:hover {
+  border-color: var(--color-lilac);
   background: var(--color-lilac);
   color: var(--color-primary-dark);
 }
@@ -422,29 +405,29 @@ legend {
   list-style: none;
 }
 
-.booking-item {
+.booking-list > li {
   padding: 1rem;
   border: 1px solid var(--color-line);
   border-radius: var(--radius);
   background: var(--color-bg);
 }
 
-.booking-item h3 {
+.booking-list h3 {
   font-size: 1rem;
 }
 
-.customer-list {
+.booking-list ul {
   margin-top: 0.5rem;
   list-style: none;
 }
 
-.customer-list li {
+.booking-list ul li {
   padding-block: 0.35rem;
   border-top: 1px solid var(--color-line);
   font-size: 0.95rem;
 }
 
-.empty {
+.booking-list p {
   margin-top: 0.5rem;
   color: var(--color-muted);
   font-style: italic;

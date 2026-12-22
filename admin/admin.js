@@ -10,9 +10,16 @@ const bookingList = document.querySelector('#booking-list');
 const allCourses = readFromStorage('aria-courses', courses);
 const allBookings = readFromStorage('aria-bookings', bookings);
 
-const handleAddCourse = (e) => {
-  e.preventDefault();
+const emptyCourseForm = () => {
+  courseTitle.value = '';
+  courseNumber.value = '';
+  courseDays.value = '';
+  courseCost.value = '';
+  courseStartDate.value = '';
+  courseFormat.value = '';
+};
 
+const createCourse = () => {
   let isClassroom;
   let isDistance;
 
@@ -40,28 +47,28 @@ const handleAddCourse = (e) => {
     imageUrl: 'assets/images/courses/no-image.webp',
   };
 
+  return newCourse;
+};
+
+const handleAddCourse = (e) => {
+  e.preventDefault();
+
+  const newCourse = createCourse();
+
   allCourses.push(newCourse);
   localStorage.setItem('aria-courses', JSON.stringify(allCourses));
 
-  courseTitle.value = '';
-  courseNumber.value = '';
-  courseDays.value = '';
-  courseCost.value = '';
-  courseStartDate.value = '';
-  courseFormat.value = '';
+  emptyCourseForm();
 
   newCourseDialog.showModal();
 };
 
-courseForm.addEventListener('submit', handleAddCourse);
-
-for (const oneCourse of allCourses) {
+const createCourseItem = (oneCourse) => {
   const courseItem = document.createElement('li');
   const courseHeading = document.createElement('h3');
 
   courseHeading.textContent = oneCourse.title;
   courseItem.appendChild(courseHeading);
-  bookingList.appendChild(courseItem);
 
   const courseBookings = allBookings.filter(
     (oneBooking) => oneBooking.courseId === oneCourse.id,
@@ -82,4 +89,12 @@ for (const oneCourse of allCourses) {
 
     courseItem.appendChild(nameList);
   }
+
+  return courseItem;
+};
+
+courseForm.addEventListener('submit', handleAddCourse);
+
+for (const oneCourse of allCourses) {
+  bookingList.appendChild(createCourseItem(oneCourse));
 }

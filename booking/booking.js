@@ -15,16 +15,19 @@ const registerButton = document.querySelector('#register-button');
 const loginEmail = document.querySelector('#login-email');
 const loginPassword = document.querySelector('#login-password');
 
-const handleLogin = (e) => {
-  e.preventDefault();
+const emptyLoginForm = () => {
   loginEmail.value = '';
   loginPassword.value = '';
+};
+
+const handleLogin = (e) => {
+  e.preventDefault();
+  emptyLoginForm();
   loginDialog.showModal();
 };
 
 const handleRegister = () => {
-  loginEmail.value = '';
-  loginPassword.value = '';
+  emptyLoginForm();
   registerDialog.showModal();
 };
 
@@ -37,6 +40,13 @@ const customerName = document.querySelector('#customer-name');
 const billingAddress = document.querySelector('#billing-address');
 const customerEmail = document.querySelector('#customer-email');
 const customerPhone = document.querySelector('#customer-phone');
+
+const emptyBookingForm = () => {
+  customerName.value = '';
+  billingAddress.value = '';
+  customerEmail.value = '';
+  customerPhone.value = '';
+};
 
 const handleBooking = (e) => {
   e.preventDefault();
@@ -53,10 +63,7 @@ const handleBooking = (e) => {
   allBookings.push(booking);
   localStorage.setItem('aria-bookings', JSON.stringify(allBookings));
 
-  customerName.value = '';
-  billingAddress.value = '';
-  customerEmail.value = '';
-  customerPhone.value = '';
+  emptyBookingForm();
 
   bookingDialog.showModal();
 };

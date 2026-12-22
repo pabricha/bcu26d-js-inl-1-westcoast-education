@@ -1,5 +1,6 @@
-const allCourses = document.querySelector('#all-courses');
+const courseList = document.querySelector('#all-courses');
 const popularCourses = document.querySelector('#popular-courses');
+const allCourses = readFromStorage('courses', courses);
 
 const createCard = (course) => {
 
@@ -36,8 +37,8 @@ const createCard = (course) => {
     return card;
 };
 
-for (const course of courses) {
-    allCourses.appendChild(createCard(course));
+for (const course of allCourses) {
+    courseList.appendChild(createCard(course));
 
     if (course.isPopular) {
         popularCourses.appendChild(createCard(course));

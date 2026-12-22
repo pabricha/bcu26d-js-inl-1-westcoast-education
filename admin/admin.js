@@ -7,8 +7,8 @@ const courseStartDate = document.querySelector('#course-start-date');
 const courseFormat = document.querySelector('#course-format');
 const newCourseDialog = document.querySelector('#course-dialog');
 const bookingList = document.querySelector('#booking-list');
-const allCourses = readFromStorage('courses', courses);
-const allBookings = readFromStorage('bookings', bookings);
+const allCourses = readFromStorage('aria-courses', courses);
+const allBookings = readFromStorage('aria-bookings', bookings);
 
 const handleAddCourse = (e) => {
     e.preventDefault();
@@ -41,7 +41,7 @@ const handleAddCourse = (e) => {
     };
 
     allCourses.push(newCourse);
-    localStorage.setItem('courses', JSON.stringify(allCourses));
+    localStorage.setItem('aria-courses', JSON.stringify(allCourses));
 
     courseTitle.value = '';
     courseNumber.value = '';

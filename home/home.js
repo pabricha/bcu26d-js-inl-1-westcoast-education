@@ -1,6 +1,6 @@
 const courseList = document.querySelector('#all-courses');
 const popularCourses = document.querySelector('#popular-courses');
-const allCourses = readFromStorage('courses', courses);
+const allCourses = readFromStorage('aria-courses', courses);
 
 const createCard = (course) => {
 

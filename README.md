@@ -19,6 +19,19 @@ administrationsverktyg. Inlämningsuppgift 1 i kursen JavaScript (BCU26D).
 Öppna mappen i en editor och starta `index.html` med Live Server
 (eller en annan lokal webbserver). Inget byggsteg behövs.
 
+Sidan finns också på GitHub Pages:
+<https://pabricha.github.io/bcu26d-js-inl-1-westcoast-education/>
+
+## Sparade data
+
+Nya kurser och bokningar sparas i webbläsarens `localStorage` under namnen
+`aria-courses` och `aria-bookings`. Live Server använder samma adress för alla
+projekt, så projekten delar `localStorage`. Unika namn gör att sidan inte läser
+kurser eller bokningar från ett annat projekt.
+
+För att börja om: ta bort de två namnen under Application, Local storage i
+webbläsarens utvecklarverktyg (F12).
+
 ## Teknik och standarder
 
 - Semantisk HTML, vanlig CSS och vanilla JavaScript, inga ramverk

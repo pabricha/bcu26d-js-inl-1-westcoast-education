@@ -1,4 +1,4 @@
-const allCourses = readFromStorage('courses', courses);
+const allCourses = readFromStorage('aria-courses', courses);
 const id = location.search.split('=')[1];
 const course = allCourses.find((course) => course.id === +id);
 

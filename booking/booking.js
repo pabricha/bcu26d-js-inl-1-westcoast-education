@@ -1,5 +1,5 @@
-const allCourses = readFromStorage('courses', courses);
-const allBookings = readFromStorage('bookings', bookings);
+const allCourses = readFromStorage('aria-courses', courses);
+const allBookings = readFromStorage('aria-bookings', bookings);
 const parts = location.search.split('&');
 const id = parts[0].split('=')[1];
 const course = allCourses.find((oneCourse) => oneCourse.id === +id);
@@ -45,7 +45,7 @@ const handleBooking = (e) => {
     };
 
     allBookings.push(booking);
-    localStorage.setItem('bookings', JSON.stringify(allBookings));
+    localStorage.setItem('aria-bookings', JSON.stringify(allBookings));
 
     customerName.value = '';
     billingAddress.value = '';

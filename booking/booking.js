@@ -12,13 +12,19 @@ const loginForm = document.querySelector('#login-form');
 const loginDialog = document.querySelector('#login-dialog');
 const registerDialog = document.querySelector('#register-dialog');
 const registerButton = document.querySelector('#register-button');
+const loginEmail = document.querySelector('#login-email');
+const loginPassword = document.querySelector('#login-password');
 
 const handleLogin = (e) => {
     e.preventDefault();
+    loginEmail.value = '';
+    loginPassword.value = '';
     loginDialog.showModal();
 };
 
 const handleRegister = () => {
+    loginEmail.value = '';
+    loginPassword.value = '';
     registerDialog.showModal();
 };
 

@@ -7,6 +7,8 @@ const courseStartDate = document.querySelector('#course-start-date');
 const courseFormat = document.querySelector('#course-format');
 const newCourseDialog = document.querySelector('#course-dialog');
 const bookingList = document.querySelector('#booking-list');
+const allCourses = readFromStorage('courses', courses);
+const allBookings = readFromStorage('bookings', bookings);
 
 const handleAddCourse = (e) => {
     e.preventDefault();
@@ -23,14 +25,6 @@ const handleAddCourse = (e) => {
     } else {
         isClassroom = true;
         isDistance = true;
-    }
-
-    const savedText = localStorage.getItem('courses');
-    let allCourses;
-    if (savedText === null) {
-        allCourses = courses;
-    } else {
-        allCourses = JSON.parse(savedText);
     }
 
     const newCourse = {
@@ -60,24 +54,6 @@ const handleAddCourse = (e) => {
 };
 
 courseForm.addEventListener('submit', handleAddCourse);
-
-const savedCourses = localStorage.getItem('courses');
-let allCourses;
-
-if (savedCourses === null) {
-    allCourses = courses;
-} else {
-    allCourses = JSON.parse(savedCourses);
-}
-
-const savedBookings = localStorage.getItem('bookings');
-let allBookings;
-
-if (savedBookings === null) {
-    allBookings = bookings;
-} else {
-    allBookings = JSON.parse(savedBookings);
-}
 
 for (const oneCourse of allCourses) {
     const courseItem = document.createElement('li');

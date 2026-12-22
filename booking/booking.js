@@ -1,4 +1,5 @@
 const allCourses = readFromStorage('courses', courses);
+const allBookings = readFromStorage('bookings', bookings);
 const parts = location.search.split('&');
 const id = parts[0].split('=')[1];
 const course = allCourses.find((oneCourse) => oneCourse.id === +id);
@@ -42,15 +43,6 @@ const handleBooking = (e) => {
         email: customerEmail.value,
         phone: customerPhone.value,
     };
-
-    const savedText = localStorage.getItem('bookings');
-    let allBookings;
-
-    if (savedText === null) {
-        allBookings = bookings;
-    } else {
-        allBookings = JSON.parse(savedText);
-    }
 
     allBookings.push(booking);
     localStorage.setItem('bookings', JSON.stringify(allBookings));
